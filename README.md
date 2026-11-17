@@ -21,12 +21,6 @@ target-side explanation labels:
 theta = theta_base + lambda_1 * (theta_ft(target) - theta_base) + lambda_2 * tau_star      # lambda_1 = 1.0, lambda_2 = 0.7
 ```
 
-<p align="center"><img src="assets/demo_cat.png" width="560" alt="Input image and the top-10 patches of the predicted class"></p>
-
-Output of `scripts/demo.py` on `assets/cat.jpg`. The explainability vector is added to the zero-shot OpenAI
-CLIP ViT-B/32 (lambda_2 = 0.7), and the right panel highlights the 10 patches with the highest attribution for
-the predicted class.
-
 ## Installation
 
 To reproduce the paper, install the exact versions we used:
@@ -76,6 +70,11 @@ The same in one command:
 ```bash
 python scripts/demo.py --image assets/cat.jpg --classnames "cat,dog,bird" [--checkpoint my_finetuned_encoder.pt] --out out.png
 ```
+
+Without `--checkpoint`, the vector is added to the zero-shot OpenAI CLIP ViT-B/32 and the command writes the
+figure below. The right panel highlights the 10 patches with the highest attribution for the predicted class.
+
+<p align="center"><img src="assets/demo_cat.png" width="560" alt="Input image and the top-10 patches of the predicted class"></p>
 
 **Choosing lambda_2.** Larger values strengthen the transferred explanations and lower accuracy. The paper
 uses 0.7. See the appendix of the paper for selecting lambda_2 without target-side explanation labels.
