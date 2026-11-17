@@ -1,7 +1,7 @@
 """Predict and explain one image with a classifier equipped with the explainability vector.
 
 Example:
-    python scripts/demo.py --image cat.jpg --classnames "cat,dog,bird" --out cat_explained.png
+    python scripts/demo.py --image assets/cat.jpg --classnames "cat,dog,bird" --out cat_explained.png
     python scripts/demo.py --image x.jpg --classnames "..." --checkpoint my_finetuned.pt --out x.png
 
 ``--checkpoint`` is a CLIP ViT-B/32 image encoder finetuned from the OpenAI weights with a frozen
@@ -66,7 +66,7 @@ def main(argv: List[str] = None) -> None:
         ax.axis("off")
     fig.tight_layout()
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(args.out, dpi=150)
+    fig.savefig(args.out, dpi=150, bbox_inches="tight")
     logger.info("saved %s", args.out)
 
 

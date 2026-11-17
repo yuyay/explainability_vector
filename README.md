@@ -21,6 +21,12 @@ target-side explanation labels:
 theta = theta_base + lambda_1 * (theta_ft(target) - theta_base) + lambda_2 * tau_star      # lambda_1 = 1.0, lambda_2 = 0.7
 ```
 
+<p align="center"><img src="assets/demo_cat.png" width="560" alt="Input image and the top-10 patches of the predicted class"></p>
+
+Output of `scripts/demo.py` on `assets/cat.jpg`. The explainability vector is added to the zero-shot OpenAI
+CLIP ViT-B/32 (lambda_2 = 0.7), and the right panel highlights the 10 patches with the highest attribution for
+the predicted class.
+
 ## Installation
 
 To reproduce the paper, install the exact versions we used:
@@ -55,7 +61,7 @@ vector = load_encoder_state(resolve("yuyay/explainability_vector", "vectors/ViT-
 apply_explainability_vector(clip.visual, vector, lam=0.7)
 
 head = build_zeroshot_head(clip, ["cat", "dog", "bird"])                  # or pass templates, e.g. open_clip.OPENAI_IMAGENET_TEMPLATES
-images = preprocess(Image.open("cat.jpg").convert("RGB"))[None]
+images = preprocess(Image.open("assets/cat.jpg").convert("RGB"))[None]
 with torch.no_grad():
     logits, attrs = predict_and_explain(clip.visual, head, images)        # [1, 3], [1, 49, 3]
 ```
@@ -68,7 +74,7 @@ needs `load_encoder_state(path, trust_pickle=True)`. Only use it for files you t
 The same in one command:
 
 ```bash
-python scripts/demo.py --image cat.jpg --classnames "cat,dog,bird" [--checkpoint my_finetuned_encoder.pt] --out out.png
+python scripts/demo.py --image assets/cat.jpg --classnames "cat,dog,bird" [--checkpoint my_finetuned_encoder.pt] --out out.png
 ```
 
 **Choosing lambda_2.** Larger values strengthen the transferred explanations and lower accuracy. The paper
