@@ -5,3 +5,4 @@ tests/golden/
 *.safetensors
 *.pt
 plan/
+/data/
