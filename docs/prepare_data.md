@@ -1,6 +1,6 @@
 # Preparing the datasets
 
-xvec does not redistribute images. You download the datasets yourself and place them under one
+`xvec` does not redistribute images. You download the datasets yourself and place them under one
 data root (passed as `--data-root`). The released GT manifests (`gt/{dataset}/{split}.jsonl`) list
 every sample by its path relative to that root, so the files must sit at exactly those paths.
 `xvec.data.load_split` checks this and reports the first missing file.
@@ -39,6 +39,3 @@ convert "$SRC" -resize 224x224 -gravity center -background black -extent 224x224
 
 This is ImageMagick's `convert`. `load_split` warns when an image size differs from the size
 recorded in the manifest.
-
-**Exactness.** With images prepared this way, the released checkpoints reproduce the paper's table.
-Resizers differ slightly across ImageMagick versions, so the numbers may deviate in the last digit.
