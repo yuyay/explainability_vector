@@ -1,9 +1,24 @@
 # Preparing the datasets
 
 `xvec` does not redistribute images. You download the datasets yourself and place them under one
-data root (passed as `--data-root`). The released GT manifests (`gt/{dataset}/{split}.jsonl`) list
-every sample by its path relative to that root, so the files must sit at exactly those paths.
-`xvec.data.load_split` checks this and reports the first missing file.
+data root (passed as `--data-root`).
+
+Each dataset folder of the GT repository (`yuyay/explainability_vector_gt`) contains a manifest,
+`{split}.jsonl`, which lists the samples of that split. Each line gives the image path relative to
+the data root (`id`), the class index (`label`), and the image size (`size`), in the same order as
+the GT attributions:
+
+```json
+{"id": "stanford_cars/cars_test/00001.jpg", "label": 180, "size": [224, 224]}
+```
+
+The files must sit at exactly these paths. `xvec.data.load_split` checks this and reports the first
+missing file. The scripts download the manifests automatically. To read them while you prepare the
+images, download them into `gt/`:
+
+```bash
+python -c 'from huggingface_hub import snapshot_download; snapshot_download("yuyay/explainability_vector_gt", repo_type="dataset", revision="v1.0", allow_patterns="*.jsonl", local_dir="gt")'
+```
 
 ## Directory layout
 
