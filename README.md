@@ -105,7 +105,8 @@ another revision, append it to the repo id, e.g. `--model-source yuyay/explainab
    CUDA_VISIBLE_DEVICES=1 python scripts/evaluate.py --data-root /path/to/data --targets SUN397,SVHN,MNIST,CIFAR100,STL10 --out outputs/eval.jsonl
    ```
 
-   All 60 (target, method) pairs take about 36 minutes on three NVIDIA RTX 6000 Ada GPUs.
+   All 60 (target, method) pairs take about 36 minutes on three NVIDIA RTX 6000 Ada GPUs. `evaluate.py`
+   appends to `--out`. If you run a pair again, `summarize.py` keeps its last line.
 
 3. Build the table (markdown and LaTeX). Bold and underline follow the paper: best among the proposed method
    and the baselines, and no significant difference from the best by a paired t-test (p >= 0.05).
@@ -113,6 +114,21 @@ another revision, append it to the repo id, e.g. `--model-source yuyay/explainab
    ```bash
    python scripts/summarize.py outputs/eval.jsonl
    ```
+
+   The expected result is below: the mean (std) over the 10 targets. On other hardware, values can differ
+   by about 0.001.
+
+   | Model | Accuracy | E-RMSE (lower is better) | Rank corr. | IoU@1 | IoU@5 | IoU@10 |
+   |---|---|---|---|---|---|---|
+   | Zero-shot (theta_base) | 0.475 (0.211) | 1.508 (0.069) | -0.095 (0.059) | 0.012 (0.006) | 0.040 (0.013) | 0.090 (0.021) |
+   | Finetuned on ImageNet (theta_ft, source) | 0.379 (0.239) | 1.528 (0.081) | -0.128 (0.076) | 0.009 (0.006) | 0.031 (0.016) | 0.074 (0.026) |
+   | Finetuned on ImageNet+X (theta_ft_star, source) | 0.353 (0.243) | 1.149 (0.092) | 0.197 (0.063) | 0.106 (0.059) | 0.187 (0.082) | 0.261 (0.079) |
+   | Finetuned on target (theta_ft) | 0.890 (0.106) | 1.562 (0.084) | -0.145 (0.068) | 0.009 (0.005) | 0.033 (0.013) | 0.076 (0.021) |
+   | **Proposed** (theta_ft + 0.7 tau_star) | 0.886 (0.113) | 1.125 (0.116) | 0.200 (0.061) | 0.133 (0.092) | 0.216 (0.114) | 0.279 (0.093) |
+   | Finetuned on target+X (theta_ft_star, oracle) | 0.909 (0.100) | 1.028 (0.224) | 0.242 (0.104) | 0.248 (0.217) | 0.291 (0.189) | 0.328 (0.140) |
+
+   The oracle uses GT attributions of the target dataset for training and is shown as a reference. See the
+   paper for the per-dataset results.
 
 4. Draw the qualitative figure (top-10 patches).
 
