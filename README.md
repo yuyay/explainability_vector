@@ -157,6 +157,29 @@ The epochs used for the released checkpoints are:
 | theta_ft (`--init zeroshot --alpha 1.0`) | 4 | 35 | 76 | 12 | 11 | 5 | 15 | 14 | 4 | 8 | 5 |
 | theta_ft_star (`--init <theta_ft> --alpha 0.8`) | 4 | 20 | 40 | 12 | 11 | 5 | 15 | 14 | 4 | 5 | 5 |
 
+**Example: train on a target and evaluate.** The commands below train theta_ft and theta_ft_star on STL10
+and evaluate them with the released explainability vector. `evaluate.py` reads every file from
+`--model-source`, so put your checkpoints in a local directory with the release layout, next to the
+released vector and head.
+
+```bash
+# 1. Train theta_ft and theta_ft_star
+python scripts/train.py --dataset STL10 --init zeroshot --alpha 1.0 --epochs 5 --data-root /path/to/data --out stl10_ft.safetensors
+python scripts/train.py --dataset STL10 --init stl10_ft.safetensors --alpha 0.8 --epochs 5 --data-root /path/to/data --out stl10_ft_star.safetensors
+
+# 2. Build a local model source: the released vector and head, and your checkpoints
+python -c 'from huggingface_hub import snapshot_download; snapshot_download("yuyay/explainability_vector", revision="v1.0", allow_patterns=["vectors/*", "heads/ViT-B-32/STL10.*"], local_dir="my_models")'
+mkdir -p my_models/checkpoints/ViT-B-32/STL10
+cp stl10_ft.safetensors my_models/checkpoints/ViT-B-32/STL10/finetuned.safetensors
+cp stl10_ft_star.safetensors my_models/checkpoints/ViT-B-32/STL10/finetuned_star.safetensors
+
+# 3. Evaluate theta_ft, the proposed method (theta_ft + 0.7 tau_star), and theta_ft_star
+python scripts/evaluate.py --data-root /path/to/data --model-source my_models --targets STL10 --methods tgt_ft,proposed,oracle --out outputs/eval_stl10.jsonl
+```
+
+To compare with the released checkpoints, run step 3 without `--model-source`. Retrained checkpoints do not
+match the released ones bit for bit, so the metrics differ slightly.
+
 ## License
 
 | Release | License |
