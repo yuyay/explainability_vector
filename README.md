@@ -187,6 +187,7 @@ match the released ones bit for bit, so the metrics differ slightly.
 | Code (this repository) | [MIT](LICENSE) |
 | Model weights and the explainability vector (`yuyay/explainability_vector`) | MIT |
 | GT attributions (`yuyay/explainability_vector_gt`) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Example images (`assets/cat.jpg`, `assets/demo_cat.png`) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 The GT attributions are derived from the source datasets, whose terms of use also apply to the images you
 download. ImageNet and some other datasets are restricted to non-commercial research use.
