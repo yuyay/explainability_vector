@@ -87,8 +87,8 @@ QuickGELU. All released checkpoints were trained and evaluated with this exact c
 
 | Hub repository | Content |
 |---|---|
-| `yuyay/explainability_vector` (model) | `vectors/ViT-B-32/imagenet.safetensors` (the explainability vector) and `imagenet.json`; `checkpoints/ViT-B-32/{dataset}/finetuned.safetensors` (theta_ft) and `finetuned_star.safetensors` (theta_ft_star, alpha = 0.8) for ImageNet and the 10 targets; `heads/ViT-B-32/{dataset}.safetensors` and `{dataset}.json` (zero-shot heads and class names) |
-| `yuyay/explainability_vector_gt` (dataset) | `{dataset}/{train,test}.safetensors` (7x7 GT patch attributions and labels), `{dataset}/{train,test}.jsonl` (ordered sample list), `{dataset}/meta.json` |
+| [`yuyay/explainability_vector`](https://huggingface.co/yuyay/explainability_vector) (model) | `vectors/ViT-B-32/imagenet.safetensors` (the explainability vector) and `imagenet.json`; `checkpoints/ViT-B-32/{dataset}/finetuned.safetensors` (theta_ft) and `finetuned_star.safetensors` (theta_ft_star, alpha = 0.8) for ImageNet and the 10 targets; `heads/ViT-B-32/{dataset}.safetensors` and `{dataset}.json` (zero-shot heads and class names) |
+| [`yuyay/explainability_vector_gt`](https://huggingface.co/datasets/yuyay/explainability_vector_gt) (dataset) | `{dataset}/{train,test}.safetensors` (7x7 GT patch attributions and labels), `{dataset}/{train,test}.jsonl` (ordered sample list), `{dataset}/meta.json` |
 
 Only vision-tower weights are stored. The base model theta_base is downloaded by open_clip. Every script takes
 `--model-source` and `--gt-source`, which accept a Hub repo id or a local directory with the same layout.
