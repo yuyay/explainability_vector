@@ -182,10 +182,12 @@ match the released ones bit for bit, so the metrics differ slightly.
 
 ## License
 
+Copyright (c) 2026 Yuya Yoshikawa, Ryotaro Shimizu, Takahiro Kawashima, Yuki Saito
+
 | Release | License |
 |---|---|
-| Code (this repository) | [MIT](LICENSE) |
-| Model weights and the explainability vector (`yuyay/explainability_vector`) | MIT |
+| Code (this repository) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Model weights and the explainability vector (`yuyay/explainability_vector`) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | GT attributions (`yuyay/explainability_vector_gt`) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Example images (`assets/cat.jpg`, `assets/demo_cat.png`) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 

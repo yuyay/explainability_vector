@@ -22,7 +22,7 @@ setup(
     version="0.1.0",
     description="Explainability vectors: transferring visual explainability to prediction-only ViTs",
     packages=find_packages(include=["xvec", "xvec.*"]),
-    license="MIT",
+    license="CC-BY-NC-4.0",
     python_requires=">=3.10",
     install_requires=INSTALL_REQUIRES,
 )

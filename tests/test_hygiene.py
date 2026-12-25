@@ -22,8 +22,9 @@ def test_no_secrets_or_private_paths():
         assert "KAGGLE_" + "KEY" not in text and "KAGGLE_" + "USERNAME" not in text, f
 
 
-def test_code_is_mit_licensed():
-    assert (ROOT / "LICENSE").read_text().startswith("MIT License")
+def test_code_is_cc_by_nc_licensed():
+    assert "| Code (this repository) | [CC BY-NC 4.0]" in (ROOT / "README.md").read_text()
+    assert 'license="CC-BY-NC-4.0"' in (ROOT / "setup.py").read_text()
 
 
 def test_no_code_copied_from_unlicensed_task_vectors():
